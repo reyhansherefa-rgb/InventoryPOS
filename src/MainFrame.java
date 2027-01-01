@@ -12,7 +12,10 @@ public class MainFrame extends JFrame {
         ProductDAO dao = new ProductDAO();
 
         ProductTablePanel table = new ProductTablePanel(dao);
-        CheckoutPanel checkout = new CheckoutPanel(dao, table::refresh);
+        CheckoutPanel checkout = new CheckoutPanel(dao::getAllProducts, items -> {
+            new SaleHandler().checkout(items);   // save sale, warn, make receipt
+            table.refresh();
+        });
         InventoryPanel form = new InventoryPanel(dao, table::refresh);
         table.setSelectionHandler(form::fillForm);   // clicked row fills the form
 
@@ -36,7 +39,7 @@ public class MainFrame extends JFrame {
             show("inventory", "Inventory Management");
         }));
         menu.add(item("Checkout POS", () -> {
-            checkout.refresh();
+            checkout.refreshProducts();
             show("checkout", "Checkout POS");
         }));
         menu.addSeparator();
@@ -67,6 +70,7 @@ public class MainFrame extends JFrame {
     }
 
     public static void main(String[] args) {
+        DatabaseManager.createTable();   // creates the table on first run
         SwingUtilities.invokeLater(() -> {
             try {
                 UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());

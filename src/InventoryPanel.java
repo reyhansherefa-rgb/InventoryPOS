@@ -1,5 +1,4 @@
 import java.awt.*;
-import java.sql.SQLException;
 import javax.swing.*;
 
 /** Form for adding, editing and deleting products. */
@@ -100,7 +99,7 @@ public class InventoryPanel extends JPanel {
                 dao.addProduct(new Product(0, name, price, stock));
             }
             finish(update ? "Changes saved." : "Product added.");
-        } catch (SQLException ex) {
+        } catch (Exception ex) {
             warn("Could not save the product: " + ex.getMessage());
         }
     }
@@ -114,7 +113,7 @@ public class InventoryPanel extends JPanel {
         try {
             dao.deleteProduct(selectedId);
             finish("Product deleted.");
-        } catch (SQLException ex) {
+        } catch (Exception ex) {
             warn("Could not delete the product: " + ex.getMessage());
         }
     }
